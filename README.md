@@ -4,7 +4,7 @@ A focused, offline-friendly workspace for the small arithmetic of student life â
 attendance, focus sessions, exam countdowns, and notes â€” built as a portfolio piece for the
 **Digital Heroes developer trial**.
 
-**Live demo:** _add your Vercel URL here after deploying_
+Live demo: https://student-toolkit-ai-br9l.vercel.app
 
 ---
 
