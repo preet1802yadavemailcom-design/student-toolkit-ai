@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply font-body antialiased;
+  background-color: #0B0E1A;
+  color: #F3F1EB;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+html.light body {
+  background-color: #FAF9F6;
+  color: #161A26;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 181, 68, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 181, 68, 0.45);
+}
+
+/* ---------- Accessibility: visible focus rings ---------- */
+:focus-visible {
+  outline: 2px solid #F5B544;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- Glassmorphism surface ---------- */
+.glass {
+  background: rgba(20, 25, 40, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.28);
+}
+
+html.light .glass {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(20, 20, 10, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(40, 35, 20, 0.10);
+}
+
+.glass-strong {
+  background: rgba(16, 19, 31, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+html.light .glass-strong {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(20, 20, 10, 0.07);
+}
+
+/* ---------- Numeric / data display ---------- */
+.data-num {
+  @apply font-mono tabular-nums;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Ambient orbit background (signature motif) ---------- */
+.focus-orbit-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.focus-orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 181, 68, 0.14);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Selection ---------- */
+::selection {
+  background: rgba(245, 181, 68, 0.35);
+  color: inherit;
+}
